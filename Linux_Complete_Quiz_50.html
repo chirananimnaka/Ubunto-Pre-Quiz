@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Fundamentals Complete Quiz (50 Questions)</title>
+    <style>
+        body {
+            font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+            background-color: #f0ebf8;
+            margin: 0;
+            padding: 20px;
+            color: #202124;
+        }
+        .quiz-container {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        .header {
+            background-color: #fff;
+            border-top: 10px solid #673ab7;
+            border-radius: 8px;
+            padding: 25px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 28px;
+            color: #202124;
+        }
+        .header p {
+            margin: 0;
+            color: #5f6368;
+            font-size: 15px;
+        }
+        .question-card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 25px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .question-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 15px;
+        }
+        .option-label:hover {
+            background-color: #f8f9fa;
+        }
+        .option-label input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+            accent-color: #673ab7;
+        }
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+            font-size: 14.5px;
+            line-height: 1.5;
+        }
+        .feedback.correct {
+            background-color: #e6f4ea;
+            border-left: 5px solid #1e8e3e;
+            display: block;
+        }
+        .feedback.wrong {
+            background-color: #fce8e6;
+            border-left: 5px solid #d93025;
+            display: block;
+        }
+        .feedback-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+        .correct-text { color: #1e8e3e; }
+        .wrong-text { color: #d93025; }
+        
+        .submit-btn {
+            background-color: #673ab7;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: background-color 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #5e35b1;
+        }
+        .results-card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            margin-top: 30px;
+            margin-bottom: 50px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: none;
+        }
+        .results-score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #673ab7;
+            margin: 15px 0;
+        }
+        .results-level {
+            font-size: 22px;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .level-bad { background-color: #fce8e6; color: #d93025; }
+        .level-good { background-color: #fef7e0; color: #f29900; }
+        .level-better { background-color: #e6f4ea; color: #1e8e3e; }
+        .level-best { background-color: #e8f0fe; color: #1a73e8; }
+        
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div class="header">
+        <h1>Linux Fundamentals: Complete Quiz (50 Questions)</h1>
+        <p>This quiz contains 10 intermediate questions and 40 advanced/critical questions based on Pages 81 to 150.</p>
+        <p><strong>Instructions:</strong> Select an answer for each question. Feedback is immediate.</p>
+    </div>
+
+    <div id="questions-container"></div>
+    
+    <button class="submit-btn" id="finish-btn" onclick="calculateScore()">Finish Attempt & View Score</button>
+    
+    <div class="results-card" id="results-card">
+        <h2>Quiz Completed!</h2>
+        <div class="results-score" id="score-text">0 / 50 (0%)</div>
+        <div class="results-level" id="level-badge">Level</div>
+    </div>
+</div>
+
+<script>
+    const quizData = [{"q": "What is the primary difference between a relative path and an absolute path in Linux?", "options": ["A relative path always starts with a forward slash (/), while an absolute path does not.", "An absolute path always starts from the root directory (/), while a relative path starts from the current working directory.", "Relative paths can only be used for files, and absolute paths only for directories.", "Absolute paths cannot contain spaces, whereas relative paths can.", "There is no functional difference; they are just different naming conventions."], "answer": 1, "explanation": "An absolute path gives the full location starting from the root of the filesystem ('/'), whereas a relative path gives the location relative to where you currently are in the filesystem."}, {"q": "Which command is used to copy a file named 'source.txt' to 'dest.txt'?", "options": ["mv source.txt dest.txt", "copy source.txt dest.txt", "cp source.txt dest.txt", "rm source.txt dest.txt", "touch source.txt dest.txt"], "answer": 2, "explanation": "The 'cp' (copy) command is the standard Linux utility used to duplicate files and directories."}, {"q": "How do you forcefully remove a file without being prompted for confirmation, even if it is write-protected?", "options": ["rm -i filename", "rm -r filename", "rm -f filename", "rmdir filename", "delete --force filename"], "answer": 2, "explanation": "The '-f' (force) option tells 'rm' to ignore nonexistent files and arguments, and never prompt the user for confirmation."}, {"q": "Which option used with the 'ls' command will display hidden files (files starting with a dot)?", "options": ["ls -l", "ls -h", "ls -a", "ls -R", "ls -d"], "answer": 2, "explanation": "The '-a' (all) option forces 'ls' to show all files, including those that are hidden (which start with a '.')."}, {"q": "If you want to view exactly the last 20 lines of a file, which command should you use?", "options": ["tail -n 20 filename", "head -n 20 filename", "cat -20 filename", "less -20 filename", "tac 20 filename"], "answer": 0, "explanation": "The 'tail' command shows the end of a file, and the '-n' option specifies the exact number of lines to display."}, {"q": "How does the echo command treat the following text when enclosed in double quotes: echo \"Hello      World\"?", "options": ["It prints 'Hello World' with only one space.", "It prints 'Hello      World' preserving all the spaces exactly as typed.", "It returns a syntax error due to extra whitespace.", "It prints 'HelloWorld' with no spaces.", "It prints 'Hello' and ignores 'World'."], "answer": 1, "explanation": "Double quotes prevent the shell from performing word splitting, so all internal spaces are preserved exactly as they are written."}, {"q": "Which is the correct syntax to create an alias named 'c' for the 'clear' command?", "options": ["alias c=clear", "alias c \"clear\"", "create alias c='clear'", "set alias c=clear", "c=alias(clear)"], "answer": 0, "explanation": "The syntax for creating an alias in bash is 'alias name=command'. There must be no spaces around the equals sign."}, {"q": "To display the value currently stored in an environment variable named 'USER', which syntax is correct?", "options": ["echo USER", "print USER", "echo $USER", "show $USER", "display USER"], "answer": 2, "explanation": "To reference the value of a variable in the shell, you must prepend the variable name with the dollar sign ($)."}, {"q": "What command displays a numbered list of the commands you have previously executed in your terminal session?", "options": ["past", "commands", "history", "log", "list-cmd"], "answer": 2, "explanation": "The 'history' command reads the shell's history file and prints a numbered list of recently executed commands."}, {"q": "In shell globbing (wildcards), which character represents any string of zero or more characters?", "options": ["?", "*", ".", "#", "$"], "answer": 1, "explanation": "The asterisk (*) wildcard matches zero or more characters in a filename."}, {"q": "What is the primary function of the 'man -k' (or 'apropos') command?", "options": ["It opens the manual page in a text editor for modification.", "It searches the short descriptions of manual pages for a specific keyword.", "It updates the system's manual page database.", "It displays the exact file path of a manual page.", "It lists all the manual sections available on the system."], "answer": 1, "explanation": "man -k (apropos) searches the manual page names and descriptions for a keyword, which is useful when you don't know the exact command name."}, {"q": "Which command reveals ONLY the brief one-line description of a manual page?", "options": ["whereis", "man -f", "whatis", "mandb", "locate"], "answer": 2, "explanation": "'whatis' displays just the short description from the manual page database for a given command."}, {"q": "What is the purpose of the 'whereis' command in Linux?", "options": ["To find the user's current directory.", "To search for a string inside a text file.", "To reveal the location of the binary, source, and manual page files for a command.", "To find all files owned by a specific user.", "To determine which shell is currently running."], "answer": 2, "explanation": "'whereis' locates the binary, source, and manual page files associated with a specified command."}, {"q": "What does the 'cd -' command do?", "options": ["Moves up one directory level.", "Moves to the root directory (/).", "Moves to the user's home directory.", "Moves to the previous working directory.", "Deletes the current directory."], "answer": 3, "explanation": "The '-' symbol in 'cd -' acts as a shortcut to toggle back to the directory you were in previously."}, {"q": "Which of the following represents an absolute path?", "options": ["../etc/passwd", "documents/report.txt", "/var/log/syslog", "~/pictures/photo.jpg", "./script.sh"], "answer": 2, "explanation": "An absolute path always starts from the root directory ('/')."}, {"q": "If directory 'a' does not exist, what happens if you run 'mkdir a/b/c'?", "options": ["It automatically creates 'a', 'b', and 'c'.", "It creates 'c' in the current directory and ignores 'a' and 'b'.", "It prompts the user to confirm creation of 'a' and 'b'.", "It fails with an error stating 'No such file or directory'.", "It creates the directories but sets them as hidden."], "answer": 3, "explanation": "Without the '-p' (parents) flag, mkdir cannot create nested directories if the parent directory does not already exist."}, {"q": "What is the crucial prerequisite for the 'rmdir' command to work?", "options": ["You must be the root user.", "The directory must contain only hidden files.", "The directory must be completely empty.", "The directory must not be in the root filesystem.", "You must use the -f (force) flag."], "answer": 2, "explanation": "'rmdir' is designed exclusively to remove empty directories. If files exist inside, it will fail."}, {"q": "How does Linux handle case sensitivity for filenames (e.g., 'File.txt' vs 'file.txt')?", "options": ["It treats them as the same file and overwrites one.", "It converts all filenames to lowercase automatically.", "It treats them as entirely distinct and separate files.", "It allows it only for files, but not for directories.", "It throws an error if two files have the same name but different cases."], "answer": 2, "explanation": "Linux is strictly case-sensitive. 'File.txt' and 'file.txt' can exist in the same directory as two completely separate files."}, {"q": "What happens if you use the 'touch' command on a file that already exists?", "options": ["It deletes the contents of the file, making it empty.", "It throws a 'file exists' error.", "It creates a backup copy of the file.", "It updates the file's access and modification timestamps.", "It changes the file's permissions to read-only."], "answer": 3, "explanation": "If the file already exists, 'touch' does not overwrite the data; it simply updates the timestamp to the current time."}, {"q": "Which option must be used with 'cp' to copy a directory and all of its subdirectories and files?", "options": ["-d (directory)", "-a (archive)", "-f (force)", "-p (preserve)", "-r (recursive)"], "answer": 4, "explanation": "The '-r' (or -R) flag stands for recursive, which tells cp to copy everything inside the directory."}, {"q": "If 'file2.txt' already exists, what happens when you execute 'mv file1.txt file2.txt'?", "options": ["file1.txt is moved inside file2.txt.", "An error is thrown preventing the move.", "file2.txt is silently overwritten by file1.txt.", "A backup named file2.txt.bak is created automatically.", "The system prompts for confirmation by default."], "answer": 2, "explanation": "By default, 'mv' will permanently overwrite the destination file if it already exists, unless aliased with -i."}, {"q": "By default, how many lines does the 'head' command display?", "options": ["5 lines", "10 lines", "15 lines", "20 lines", "50 lines"], "answer": 1, "explanation": "Unless modified with the '-n' flag, 'head' prints exactly the first 10 lines of a file."}, {"q": "What is the specific function of the 'tac' command?", "options": ["It monitors a file for real-time changes.", "It displays a file's contents from bottom to top (reverse order).", "It counts the number of lines, words, and characters in a file.", "It searches for specific strings inside a binary file.", "It compresses text files to save disk space."], "answer": 1, "explanation": "'tac' is 'cat' spelled backward, and it prints the file starting from the last line up to the first line."}, {"q": "What is a major functional advantage of 'less' compared to 'more'?", "options": ["less can edit files while viewing them.", "less automatically highlights syntax in code files.", "less allows you to scroll backward as well as forward.", "less can compress files on the fly.", "less does not require a terminal environment."], "answer": 2, "explanation": "While 'more' only allows forward navigation, 'less' allows you to scroll both up and down through a file."}, {"q": "When is the 'strings' command primarily useful?", "options": ["When concatenating multiple text files together.", "When extracting readable ASCII characters from binary/compiled files.", "When replacing a specific word throughout a document.", "When formatting text for printing.", "When encrypting passwords."], "answer": 1, "explanation": "'strings' parses through binary files and prints out any sequences of printable characters it finds."}, {"q": "According to the Filesystem Hierarchy Standard, what does the '/' directory represent?", "options": ["The home directory of the root user.", "The root of the entire filesystem.", "The storage for temporary files.", "The directory where external drives are mounted.", "The location of the bootloader."], "answer": 1, "explanation": "'/' is the absolute top-level root directory where the entire Linux filesystem hierarchy begins."}, {"q": "What is the primary difference between the '/bin' and '/sbin' directories?", "options": ["/bin contains source code, /sbin contains scripts.", "/bin is for regular user commands; /sbin is for system administration commands.", "/bin is temporary, /sbin is persistent.", "/bin contains configuration files, /sbin contains backups.", "/bin is strictly for 32-bit binaries, /sbin is for 64-bit."], "answer": 1, "explanation": "'/sbin' stands for system binaries, requiring root privileges for critical administration tasks, while '/bin' has general user commands."}, {"q": "What type of data is strictly intended to be stored in the '/etc' directory?", "options": ["User personal documents.", "System-wide configuration files.", "Compiled binary executable files.", "Variable data like logs and databases.", "Kernel modules and boot images."], "answer": 1, "explanation": "The '/etc' directory is reserved exclusively for local system configuration files. Binaries should never be here."}, {"q": "What is the defining characteristic of files stored in the '/var' directory?", "options": ["They are static and rarely change.", "They are automatically deleted on every reboot.", "They are expected to grow and change continuously (e.g., logs, spools).", "They are encrypted by default.", "They are symbolic links to other filesystems."], "answer": 2, "explanation": "'/var' stands for variable data, housing files that fluctuate in size and content, like log files (/var/log)."}, {"q": "Which FHS directory is created dynamically in memory and contains information about running processes?", "options": ["/dev", "/var", "/tmp", "/proc", "/sys"], "answer": 3, "explanation": "'/proc' is a virtual filesystem that provides a window into the running kernel and active processes."}, {"q": "How does the shell process multiple contiguous spaces between arguments in a command?", "options": ["It preserves all spaces exactly as typed.", "It replaces them with commas.", "It throws a syntax error.", "It collapses them into a single space during argument parsing.", "It treats the spaces as part of the command name."], "answer": 3, "explanation": "The shell performs 'white space removal', treating one or fifty spaces between arguments as simply separating the arguments."}, {"q": "What is the fundamental difference between single quotes ('') and double quotes (\"\") in the bash shell?", "options": ["Single quotes are used for characters; double quotes are for strings.", "Single quotes allow variable expansion; double quotes do not.", "Single quotes strip all special meaning; double quotes allow variable ($) expansion.", "Single quotes are used for commands; double quotes are for filenames.", "There is absolutely no difference; they are interchangeable."], "answer": 2, "explanation": "Single quotes create a literal string where everything is treated as text. Double quotes allow things like $VAR to be expanded into their values."}, {"q": "If you define 'alias rm=\"rm -i\"', how long will this alias remain active?", "options": ["Forever, until manually removed.", "Only until the current terminal session is closed.", "Until the system is rebooted.", "Only for the next command executed.", "It is saved permanently to the .bashrc file automatically."], "answer": 1, "explanation": "Aliases defined directly in the shell are temporary and reside in memory; they disappear when the session ends unless added to a configuration file."}, {"q": "In the command sequence 'make && make install', when does 'make install' execute?", "options": ["Simultaneously with 'make'.", "Only if 'make' fails (returns a non-zero exit status).", "Regardless of whether 'make' succeeds or fails.", "Only if 'make' succeeds (returns a zero exit status).", "It prompts the user before executing."], "answer": 3, "explanation": "The Logical AND (&&) operator dictates that the second command only runs if the first command executes successfully."}, {"q": "In the command sequence 'cat file.txt || echo \"Failed\"', when does the echo command run?", "options": ["Only if 'cat file.txt' successfully reads the file.", "Only if 'cat file.txt' fails (e.g., file not found).", "It runs before the cat command.", "It runs at the same time in the background.", "It always runs, no matter what."], "answer": 1, "explanation": "The Logical OR (||) operator executes the second command ONLY if the first command results in an error (non-zero status)."}, {"q": "What is the function of the semicolon (;) between commands, such as 'pwd ; ls'?", "options": ["It pipes the output of pwd into ls.", "It runs ls only if pwd succeeds.", "It runs ls only if pwd fails.", "It runs them sequentially, regardless of success or failure.", "It runs both commands simultaneously in parallel."], "answer": 3, "explanation": "The semicolon separates commands, running the first, waiting for it to finish, and then running the second unconditionally."}, {"q": "Which of the following is the CORRECT syntax to declare a variable in bash without errors?", "options": ["MYVAR = value", "MYVAR=value", "MYVAR:=value", "$MYVAR=value", "set MYVAR=value"], "answer": 1, "explanation": "In bash, you cannot have spaces around the equals sign when assigning a variable."}, {"q": "What does the 'export' command do to a shell variable?", "options": ["It saves the variable permanently to the hard drive.", "It encrypts the variable for security.", "It makes the variable available to child processes and subshells.", "It deletes the variable from memory.", "It converts the variable's value to uppercase."], "answer": 2, "explanation": "Without export, a variable is local to the current shell. 'export' promotes it to an environment variable, accessible by programs launched from that shell."}, {"q": "Which command lists ONLY exported environment variables?", "options": ["set", "export -l", "env", "echo $ALL", "vars"], "answer": 2, "explanation": "'env' prints out only the environment variables, whereas 'set' prints both environment variables and local shell variables."}, {"q": "How do you completely remove a variable named 'TEMP_DIR' from the shell?", "options": ["TEMP_DIR=", "delete TEMP_DIR", "rm $TEMP_DIR", "unset TEMP_DIR", "clear TEMP_DIR"], "answer": 3, "explanation": "The 'unset' command removes a variable binding completely from the shell's memory."}, {"q": "What happens if you reference an unbound (undefined) variable in a standard bash shell, like 'echo $NOTHING'?", "options": ["Bash throws a fatal error and exits.", "Bash evaluates it as an empty string and prints a blank line.", "Bash prints the literal string '$NOTHING'.", "Bash prompts the user to enter a value for it.", "Bash substitutes it with a default system value."], "answer": 1, "explanation": "By default, bash treats unset variables as empty strings without throwing an error (unless 'set -u' is enabled)."}, {"q": "Typing '!!' at the command prompt executes which of the following?", "options": ["The command you typed right before the last one.", "The very last command you executed.", "The 'history' command itself.", "It clears the terminal screen.", "It forces the shell to exit abruptly."], "answer": 1, "explanation": "'!!' is history expansion that refers exactly to the preceding command, useful for re-running with 'sudo !!'."}, {"q": "What does the history expansion symbol '!$' represent?", "options": ["The first argument of the previous command.", "The entirety of the previous command.", "The last argument of the previous command.", "The exit status of the previous command.", "The process ID of the last background job."], "answer": 2, "explanation": "'!$' specifically targets the very last argument passed to the previous command."}, {"q": "Which keyboard shortcut initiates a 'reverse-i-search' to search interactively through your shell history?", "options": ["Ctrl-S", "Ctrl-F", "Ctrl-H", "Ctrl-R", "Alt-R"], "answer": 3, "explanation": "Pressing Ctrl-R allows you to type part of a previous command to search backward through your history dynamically."}, {"q": "If you want to prevent a command from being saved in your history, what should HISTCONTROL be set to, and what must you do?", "options": ["HISTCONTROL=ignoredups, start the command with a tab.", "HISTCONTROL=ignorespace, start the command with a leading space.", "HISTCONTROL=nohistory, append a semicolon to the command.", "HISTCONTROL=erasedups, wrap the command in quotes.", "HISTCONTROL=hidden, use the -h flag on the command."], "answer": 1, "explanation": "Setting HISTCONTROL=ignorespace (or ignoreboth) tells bash not to record any command that begins with a space character."}, {"q": "In shell globbing, what does the '?' wildcard match?", "options": ["Zero or more characters.", "Exactly one single character.", "Any number or digit.", "A specific predefined extension.", "A hidden file only."], "answer": 1, "explanation": "The '?' wildcard stands in for exactly one character of any type."}, {"q": "What does the shell globbing pattern '[a-z]*' match?", "options": ["Any file starting with exactly the string 'a-z'.", "Any file whose name starts with a lowercase letter.", "Any file ending in a lowercase letter.", "Only files that are exactly one lowercase letter long.", "Any file that contains a lowercase letter anywhere in the name."], "answer": 1, "explanation": "The bracket expression '[a-z]' matches one lowercase letter, and the '*' matches the rest of the name, so it matches any file starting with a lowercase letter."}, {"q": "If you want to run 'find . -name *.txt' but prevent the shell from expanding '*.txt' before 'find' runs, what must you do?", "options": ["Replace the asterisk with a question mark.", "Put the glob pattern inside quotes: '*.txt'", "Use the -glob flag in the find command.", "Disable all shell expansions permanently.", "Precede the command with the 'noglob' keyword."], "answer": 1, "explanation": "Quoting the pattern prevents the shell from resolving the wildcard, passing the literal string '*.txt' directly to the find command."}, {"q": "What happens when you type 'cd ~'?", "options": ["It navigates to the system root directory.", "It navigates to the temporary directory.", "It navigates to the current user's home directory.", "It navigates to the previous directory.", "It shows the system's hostname."], "answer": 2, "explanation": "The tilde (~) is a shell shortcut representing the home directory of the current user."}, {"q": "What is the primary function of the 'file' command in Linux?", "options": ["To rename a file without changing its content.", "To change the permissions of a file.", "To determine the type of a file by examining its contents (magic numbers).", "To find the file's location on the hard drive.", "To calculate the file's size in bytes."], "answer": 2, "explanation": "Unlike Windows, which relies on extensions, Linux uses the 'file' command to read file headers and determine what kind of data the file actually contains."}];
+    let score = 0;
+    let answeredCount = 0;
+
+    const container = document.getElementById('questions-container');
+
+    // Render questions
+    quizData.forEach((q, index) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `card-${index}`;
+
+        let html = `<div class="question-title">${index + 1}. ${q.q}</div>`;
+        
+        q.options.forEach((opt, optIndex) => {
+            html += `
+                <label class="option-label" id="label-${index}-${optIndex}">
+                    <input type="radio" name="q${index}" value="${optIndex}" onchange="handleSelection(${index}, ${optIndex})">
+                    ${opt}
+                </label>
+            `;
+        });
+
+        html += `<div class="feedback" id="feedback-${index}"></div>`;
+        card.innerHTML = html;
+        container.appendChild(card);
+    });
+
+    function handleSelection(qIndex, selectedOptIndex) {
+        const question = quizData[qIndex];
+        const isCorrect = (selectedOptIndex === question.answer);
+        
+        // Disable all radio buttons for this question
+        const radios = document.getElementsByName(`q${qIndex}`);
+        radios.forEach(r => r.disabled = true);
+        
+        // Update score
+        if (isCorrect) {
+            score++;
+        }
+        answeredCount++;
+
+        // Show feedback
+        const feedbackDiv = document.getElementById(`feedback-${qIndex}`);
+        if (isCorrect) {
+            feedbackDiv.className = 'feedback correct';
+            feedbackDiv.innerHTML = `<span class="feedback-title correct-text">Correct!</span> ${question.explanation}`;
+        } else {
+            feedbackDiv.className = 'feedback wrong';
+            feedbackDiv.innerHTML = `<span class="feedback-title wrong-text">Wrong!</span> <strong>The correct answer was:</strong> ${question.options[question.answer]}<br><br>${question.explanation}`;
+        }
+    }
+
+    function calculateScore() {
+        const total = quizData.length;
+        const percentage = Math.round((score / total) * 100);
+        
+        document.getElementById('score-text').innerText = `${score} / ${total} (${percentage}%)`;
+        
+        const levelBadge = document.getElementById('level-badge');
+        
+        if (percentage < 50) {
+            levelBadge.innerText = "Level: Bad";
+            levelBadge.className = "results-level level-bad";
+        } else if (percentage >= 50 && percentage < 75) {
+            levelBadge.innerText = "Level: Good";
+            levelBadge.className = "results-level level-good";
+        } else if (percentage >= 75 && percentage < 90) {
+            levelBadge.innerText = "Level: Better";
+            levelBadge.className = "results-level level-better";
+        } else {
+            levelBadge.innerText = "Level: Best";
+            levelBadge.className = "results-level level-best";
+        }
+        
+        document.getElementById('results-card').style.display = 'block';
+        
+        // Scroll to results
+        document.getElementById('results-card').scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
